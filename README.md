@@ -46,7 +46,7 @@ erzeugt `data/processed/wikimovies_clean.parquet|jsonl`.
 
 ---
 
-## [OPTIONAL, empfohlen] 3) KB-Markdowns bauen (Nachvollziehbarkeit/Debug)
+## [MUSS] 3) KB-Markdowns bauen (Nachvollziehbarkeit/Debug)
 
 ```bash
 python -m src.build_kb_files
@@ -56,7 +56,7 @@ schreibt `knowledge_base/movies/*.md`.
 
 ---
 
-## [MUSS] 4) Chunk-Profil-Vorschlag berechnen
+## [OPTIONAL] 4) Chunk-Profil-Vorschlag berechnen
 
 ```bash
 python -m src.choose_chunk_profiles
