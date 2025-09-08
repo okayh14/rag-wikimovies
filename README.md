@@ -56,7 +56,7 @@ schreibt `knowledge_base/movies/*.md`.
 
 ---
 
-## [OPTIONAL] 4) Chunk-Profil-Vorschlag berechnen
+## [MUSS] 4) Chunk-Profil-Vorschlag berechnen
 
 ```bash
 python -m src.choose_chunk_profiles
