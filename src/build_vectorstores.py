@@ -47,7 +47,7 @@ def make_token_buckets(docs: List[Document]) -> List[List[Document]]:
 
     for d in docs:
         t = count_tokens_text(d.page_content)
-        # Falls ein einzelnes Doc schon größer als Budget ist, packen wir es solo in einen Batch
+        # Falls ein einzelnes Doc schon größer als Budget ist packen wir es solo in einen Batch
         if t >= TOKEN_BUDGET_PER_REQUEST:
             if curr:
                 buckets.append(curr)
@@ -55,7 +55,7 @@ def make_token_buckets(docs: List[Document]) -> List[List[Document]]:
             buckets.append([d])
             continue
 
-        # Prüfe, ob d noch in den aktuellen Batch passt
+        # Prüfe ob d noch in den aktuellen Batch passt
         if (curr_tokens + t > TOKEN_BUDGET_PER_REQUEST) or (len(curr) >= MAX_DOCS_PER_BATCH):
             buckets.append(curr)
             curr, curr_tokens = [d], t
@@ -119,7 +119,7 @@ def main():
                     print(f"       Warte {wait:.1f}s und versuche erneut …")
                     time.sleep(wait)
             else:
-                # nur erreicht, wenn RETRY_MAX Versuche alle fehlschlagen
+                # nur erreicht wenn RETRY_MAX Versuche alle fehlschlagen
                 raise RuntimeError(f"Abbruch: Batch {i} konnte nach {RETRY_MAX} Versuchen nicht eingebettet werden.")
 
             # Zwischenpersistenz (falls Lauf abbricht, bleibt Fortschritt erhalten)

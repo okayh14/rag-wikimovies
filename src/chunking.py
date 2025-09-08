@@ -41,7 +41,7 @@ def load_markdown(path: Path) -> tuple[Dict[str, Any], str]:
     meta.setdefault("doc_type", "movie")
     return meta, body.strip()
 
-# --- super schlichtes tokenbasiertes Chunking mit Overlap ---
+# --- super schlichtes tokenbasiertes Chunking mit Overlap 
 def chunk_text_tokens(text: str, chunk_size: int, overlap: int) -> List[str]:
     enc = get_tokenizer()
     toks = enc.encode(text or "")

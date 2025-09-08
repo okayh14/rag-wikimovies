@@ -11,8 +11,8 @@ def build_chunks_for_all() -> Dict[str, List]:
     """
     Lädt alle .md-Dateien der Knowledge Base und chunkt sie nach den Profilen
     aus src/config.py. Speichert die Ergebnisse zusätzlich als Pickle-Dateien
-    unter experiments/runs/chunks_<profil>.pkl.
-    Gibt ein Dict zurück: {profil_name: [Documents]}.
+    unter experiments/runs/chunks_<profil>.pkl
+    Gibt ein Dict zurück: {profil_name: [Documents]}
     """
     kb_dir = KNOWLEDGE_BASE_DIR / "movies"
     files = sorted(kb_dir.glob("*.md"))

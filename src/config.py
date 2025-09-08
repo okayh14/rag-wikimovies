@@ -9,7 +9,7 @@ import torch
 #  Basis-Pfade
 # =========================
 
-# Automatisch Projekt-Root finden (Ordner, in dem src/ liegt)
+# Automatisch Projekt-Root finden (Ordner in dem src/ liegt)
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 # Datenordner

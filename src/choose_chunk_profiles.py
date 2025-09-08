@@ -36,12 +36,12 @@ def suggest_profiles(token_lengths: List[int],
         mean_chunks = stats.mean(n_list)
         rows.append({"chunk_size": S, "overlap": O, "mean_chunks": mean_chunks})
 
-    # A: viele (>=3), wähle größtes S, das noch >=3 erreicht
+    # A: viele (>=3) wähle größtes S das noch >=3 erreicht
     A_candidates = [r for r in rows if r["mean_chunks"] >= 3.0]
     A = (sorted(A_candidates, key=lambda r: r["chunk_size"])[-1]
          if A_candidates else rows[0])
 
-    # B: ≈2, wähle S mit kleinstem |mean-2|
+    # B: ≈2 wähle S mit kleinstem |mean-2|
     B = min(rows, key=lambda r: abs(r["mean_chunks"] - 2.0))
 
     # C: ≈1–1.4, wähle kleinstes S mit mean <=1.4; sonst größtes S (nahe 1)
@@ -74,7 +74,7 @@ def main(batch_log_every: int = 100, overlap_ratio: float = 0.10):
         if i % batch_log_every == 0 or i == 1 or i == total:
             print(f"[INFO] {i}/{total} Dateien verarbeitet...", flush=True)
 
-    # Kennzahlen
+    # Kenzahlen
     N = len(lengths)
     q50 = stats.median(lengths)
     q75 = stats.quantiles(lengths, n=4)[2]   # 75%-Quantil

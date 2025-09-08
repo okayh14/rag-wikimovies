@@ -14,7 +14,7 @@ from src.config import PROCESSED_DATA_DIR, set_seeds
 
 IN_PATH = PROCESSED_DATA_DIR / "wikimovies_clean.parquet"
 DEFAULT_JSONL = PROCESSED_DATA_DIR / "eval_set.jsonl"
-DEFAULT_PARQUET = PROCESSED_DATA_DIR / "eval_set.parquet"  # optional
+DEFAULT_PARQUET = PROCESSED_DATA_DIR / "eval_set.parquet"  
 
 # ---------- kleine Helfer ----------
 

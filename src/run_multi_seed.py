@@ -26,7 +26,7 @@ def aggregate_metrics(metrics_csv: Path, out_csv: Path) -> None:
 
     df = pd.read_csv(metrics_csv)
     if "seed" not in df.columns:
-        df["seed"] = ""  # Fallback, falls alte Zeilen ohne Seed vorhanden sind
+        df["seed"] = ""  # Fallback falls alte Zeilen ohne Seed vorhanden sind
 
     agg = (
         df.groupby(["run", "chunk_size", "overlap"], as_index=False)

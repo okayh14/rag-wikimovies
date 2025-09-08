@@ -160,7 +160,7 @@ def evaluate_run(
             err_lines.extend(lines)
             errors_captured += 1
 
-    # Fehlerdatei schreiben (falls gewünscht)
+    # Fehlerdatei schreiben 
     if write_log_dir is not None and err_lines:
         (write_log_dir / "errors_top5.txt").write_text("\n".join(err_lines), encoding="utf-8")
 
