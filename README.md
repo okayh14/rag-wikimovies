@@ -46,7 +46,7 @@ erzeugt `data/processed/wikimovies_clean.parquet|jsonl`.
 
 ---
 
-## [OPTIONAL, empfohlen] 3) KB-Markdowns bauen (Nachvollziehbarkeit/Debug)
+## [MUSS] 3) KB-Markdowns bauen (Nachvollziehbarkeit/Debug)
 
 ```bash
 python -m src.build_kb_files
